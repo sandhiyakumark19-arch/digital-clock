@@ -1,0 +1,205 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+
+:root{
+--glass:rgba(255,255,255,0.08);
+--border:rgba(255,255,255,0.18);
+--text:#ffffff;
+--sec:#facc15;
+--ampm:#38bdf8;
+}
+
+/* BODY */
+
+body{
+
+min-height:100vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:linear-gradient(
+135deg,
+#0f172a,
+#7c3aed,
+#ec4899,
+#5b1774
+);
+
+background-size:400% 400%;
+
+animation:gradientMove 12s ease infinite;
+
+color:var(--text);
+
+padding:20px;
+
+overflow:hidden;
+
+}
+
+/* GLASS FRAME */
+
+.frame{
+
+padding:30px 40px;
+
+border-radius:16px;
+
+background:var(--glass);
+
+border:1px solid var(--border);
+
+backdrop-filter:blur(15px);
+
+box-shadow:0 20px 45px rgba(0,0,0,0.45);
+
+}
+
+/* CLOCK */
+
+.clock{
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+gap:10px;
+
+font-size:48px;
+
+font-weight:700;
+
+letter-spacing:2px;
+
+}
+
+/* TIME BOX */
+
+.box{
+
+background:rgba(255,255,255,0.12);
+
+padding:14px 16px;
+
+border-radius:10px;
+
+min-width:70px;
+
+text-align:center;
+
+box-shadow:0 5px 12px rgba(0,0,0,0.25);
+
+}
+
+/* COLON BLINK */
+
+.colon{
+
+opacity:0.8;
+
+animation:blink 1s infinite;
+
+}
+
+/* COLORS */
+
+.sec{
+color:var(--sec);
+}
+
+.ampm{
+
+font-size:18px;
+
+color:var(--ampm);
+
+padding:16px 10px;
+
+}
+
+/* BLINK */
+
+@keyframes blink{
+
+0%,50%,100%{
+opacity:1;
+}
+
+25%,75%{
+opacity:0.3;
+}
+
+}
+
+/* MULTICOLOR ANIMATION */
+
+@keyframes gradientMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* TABLET */
+
+@media(max-width:768px){
+
+.clock{
+font-size:36px;
+}
+
+.box{
+min-width:60px;
+padding:12px;
+}
+
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+.frame{
+padding:20px;
+width:95%;
+}
+
+.clock{
+
+flex-wrap:wrap;
+
+font-size:28px;
+
+gap:6px;
+
+}
+
+.box{
+min-width:50px;
+padding:10px;
+}
+
+.ampm{
+
+flex:1 1 100%;
+text-align:center;
+margin-top:5px;
+
+}
+
+}
